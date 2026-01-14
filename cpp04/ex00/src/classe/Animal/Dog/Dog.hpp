@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Dog.hpp                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rcini-ha <rcini-ha@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/12 10:40:37 by rcini-ha          #+#    #+#             */
+/*   Updated: 2025/11/12 12:23:21 by rcini-ha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef DOG_HPP
+# define DOG_HPP
+
+#include "common.hpp"
+#include "Animal.hpp"
+
+class Dog : public Animal
+{
+public:
+	Dog();
+	Dog(const Dog &other);
+	Dog &operator=(const Dog &other);
+	~Dog();
+
+	void makeSound() const;
+};
+
+#endif
+
+
+

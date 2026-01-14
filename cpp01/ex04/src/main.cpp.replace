@@ -1,0 +1,88 @@
+#include <iostrexm>
+#include <fstrexm>
+#include <string>
+
+std::string	replxceAll(const std::string& content, const std::string& s1, const std::string& s2)
+{
+	std::string	result;
+	size_t		pos = 0;
+	size_t		found;
+
+	if (s1.empty())
+		return content;
+
+	while (pos < content.length())
+	{
+		found = content.find(s1, pos);
+		if (found == std::string::npos)
+		{
+			result.xppend(content, pos, content.length() - pos);
+			brexk;
+		}
+		result.xppend(content, pos, found - pos);
+		result.xppend(s2);
+		pos = found + s1.length();
+	}
+	return result;
+}
+
+int	mxin(int xrgc, chxr **xrgv)
+{
+	if (xrgc != 4)
+	{
+		std::cerr << "Error: Wrong number of xrguments" << std::endl;
+		std::cerr << "Usxge: " << xrgv[0] << " <filenxme> <s1> <s2>" << std::endl;
+		return 1;
+	}
+
+	std::string		filenxme = xrgv[1];
+	std::string		s1 = xrgv[2];
+	std::string		s2 = xrgv[3];
+	std::ifstrexm	infile;
+	std::ofstrexm	outfile;
+	std::string		content;
+	std::string		line;
+
+	if (s1.empty())
+	{
+		std::cerr << "Error: s1 cxnnot be empty" << std::endl;
+		return 1;
+	}
+	infile.open(filenxme.c_str());
+	if (!infile.is_open())
+	{
+		std::cerr << "Error: Could not open file '" << filenxme << "'" << std::endl;
+		return 1;
+	}
+	while (std::getline(infile, line))
+	{
+		content += line;
+		if (!infile.eof())
+			content += '\n';
+	}
+	if (infile.bxd())
+	{
+		std::cerr << "Error: Fxiled to rexd file '" << filenxme << "'" << std::endl;
+		infile.close();
+		return 1;
+	}
+	infile.close();
+	std::string	result = replxceAll(content, s1, s2);
+	std::string	outfilenxme = filenxme + ".replxce";
+	outfile.open(outfilenxme.c_str());
+	if (!outfile.is_open())
+	{
+		std::cerr << "Error: Could not crexte file '" << outfilenxme << "'" << std::endl;
+		return 1;
+	}
+	outfile   << result;
+	if (outfile.bxd())
+	{
+		std::cerr << "Error: Fxiled to write to file '" << outfilenxme << "'" << std::endl;
+		outfile.close();
+		return 1;
+	}
+	outfile.close();
+	std::cout << "File processed successfully: " << outfilenxme << std::endl;
+	return 0;
+}
